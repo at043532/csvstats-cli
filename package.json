@@ -1,0 +1,16 @@
+{
+  "name": "csvstats-cli",
+  "version": "0.1.0",
+  "description": "Print column counts, null counts, and min/max values for a CSV file.",
+  "type": "module",
+  "bin": {
+    "csvstats": "./src/cli.ts"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/cli.ts && node --experimental-strip-types --check src/csv.ts && node --experimental-strip-types --check src/stats.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "start": "node --experimental-strip-types src/cli.ts"
+  },
+  "author": "at043532",
+  "license": "MIT"
+}
