@@ -26,6 +26,13 @@ test('parseTable pads short rows and skips blank lines', () => {
   assert.deepEqual(table.rows, [['Ada', '91', ''], ['Ben', '78', 'red']]);
 });
 
+test('empty input produces zero rows and columns', () => {
+  const stats = computeStats(parseTable(''));
+  assert.equal(stats.rowCount, 0);
+  assert.equal(stats.columnCount, 0);
+  assert.deepEqual(stats.columns, []);
+});
+
 test('computeStats reports numeric ranges and null counts', () => {
   const table = parseTable(['name,score,team', 'Ada,91,red', 'Ben,,blue', 'Cy,78,red', ''].join('\n'));
   const stats = computeStats(table);
